@@ -1,0 +1,341 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,sans-serif)}
+.sb-wrap{padding:1rem}
+.sb-title-row{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.sb-title-row h2{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.sb-tag{font-size:11px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 8px;border-radius:4px;font-weight:500}
+.screen-block{margin-bottom:2rem}
+.screen-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.screen-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.screen-num.s1{background:var(--color-background-info);color:var(--color-text-info)}
+.screen-num.s2{background:var(--color-background-warning);color:var(--color-text-warning)}
+.screen-num.s3{background:var(--color-background-success);color:var(--color-text-success)}
+.screen-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.screen-principle{font-size:11px;color:var(--color-text-secondary);margin-left:auto;background:var(--color-background-secondary);padding:2px 8px;border-radius:4px}
+.device{border:1.5px solid var(--color-border-primary);border-radius:10px;overflow:hidden;background:var(--color-background-primary)}
+.device-bar{background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);padding:8px 12px;display:flex;align-items:center;gap:6px}
+.dot-r{width:8px;height:8px;border-radius:50%;background:#E24B4A;flex-shrink:0}
+.dot-y{width:8px;height:8px;border-radius:50%;background:#EF9F27;flex-shrink:0}
+.dot-g{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
+.url-bar{flex:1;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:3px 8px;font-size:10px;color:var(--color-text-tertiary)}
+.device-body{padding:14px}
+.app-header{padding:8px 12px;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.app-header.blue{background:#E6F1FB}
+.app-header.amber{background:#FAEEDA}
+.app-header.green{background:#EAF3DE}
+.app-header .h-title{font-size:13px;font-weight:500}
+.app-header.blue .h-title{color:#0C447C}
+.app-header.amber .h-title{color:#633806}
+.app-header.green .h-title{color:#27500A}
+.app-header .h-step{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:500}
+.app-header.blue .h-step{background:#B5D4F4;color:#0C447C}
+.app-header.amber .h-step{background:#FAC775;color:#633806}
+.app-header.green .h-step{background:#C0DD97;color:#27500A}
+.pregunta-box{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--color-background-secondary)}
+.pregunta-box .pq{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap}
+.opt-btn{flex:1;min-width:80px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:10px;color:var(--color-text-primary);background:var(--color-background-primary);text-align:center;cursor:pointer}
+.opt-btn:hover{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
+.info-block{border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.info-block.blue{background:#E6F1FB;border-left:3px solid #378ADD}
+.info-block.amber{background:#FAEEDA;border-left:3px solid #EF9F27}
+.info-block.green{background:#EAF3DE;border-left:3px solid #639922}
+.info-block.red{background:#FCEBEB;border-left:3px solid #E24B4A}
+.ib-label{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
+.info-block.blue .ib-label{color:#185FA5}
+.info-block.amber .ib-label{color:#854F0B}
+.info-block.green .ib-label{color:#3B6D11}
+.info-block.red .ib-label{color:#A32D2D}
+.ib-text{font-size:11px;color:var(--color-text-primary);line-height:1.4}
+.cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.mini-card{border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:7px 8px;text-align:center}
+.mini-card .mc-label{font-size:9px;color:var(--color-text-secondary);margin-bottom:2px}
+.mini-card .mc-val{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.mini-card.best{border-color:#639922;background:#EAF3DE}
+.mini-card.best .mc-val{color:#27500A}
+.mini-card .mc-badge{font-size:8px;background:#EAF3DE;color:#27500A;padding:1px 4px;border-radius:3px;margin-top:2px;display:inline-block}
+.slider-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.slider-row label{font-size:10px;color:var(--color-text-secondary);white-space:nowrap}
+.slider-row input{flex:1;accent-color:#378ADD}
+.slider-row span{font-size:11px;font-weight:500;color:var(--color-text-primary);min-width:50px;text-align:right}
+.budget-bar-wrap{margin-bottom:8px}
+.budget-bar-wrap .bl{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;display:flex;justify-content:space-between}
+.budget-bar{height:10px;border-radius:5px;background:var(--color-background-secondary);overflow:hidden}
+.budget-fill{height:100%;border-radius:5px;background:#639922;width:35%;transition:width 0.3s}
+.budget-fill.danger{background:#E24B4A}
+.nav-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary)}
+.nav-dots{display:flex;gap:4px}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary)}
+.nav-dot.active{background:#378ADD;width:14px;border-radius:3px}
+.nav-btn{padding:4px 12px;border-radius:5px;font-size:10px;font-weight:500;cursor:pointer;border:0.5px solid}
+.nav-btn.next{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
+.nav-btn.next.amber{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.nav-btn.next.green{background:#EAF3DE;color:#27500A;border-color:#C0DD97}
+.annotation{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.ann-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:0.5px solid}
+.ann-pill.blue{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
+.ann-pill.amber{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
+.ann-pill.green{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
+.ann-pill.red{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.feedback-box{border-radius:6px;padding:8px 10px;font-size:10px;line-height:1.5}
+.feedback-box.ok{background:#EAF3DE;color:#27500A;border-left:3px solid #639922;border-radius:0 6px 6px 0}
+.feedback-box.err{background:#FCEBEB;color:#791F1F;border-left:3px solid #E24B4A;border-radius:0 6px 6px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.icon-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.icon-circle.blue{background:#E6F1FB}
+.icon-circle.amber{background:#FAEEDA}
+.icon-circle.green{background:#EAF3DE}
+.row-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
+.row-item p{font-size:11px;color:var(--color-text-primary);line-height:1.4}
+.row-item .ri-label{font-size:9px;color:var(--color-text-secondary);margin-bottom:1px}
+</style>
+
+<div class="sb-wrap">
+  <div class="sb-title-row">
+    <h2>Storyboard — Rediseño Multimedia · Fascículo 3 MINEDU</h2>
+    <span class="sb-tag">3 pantallas interactivas</span>
+  </div>
+
+  <!-- PANTALLA 1 -->
+  <div class="screen-block">
+    <div class="screen-label">
+      <div class="screen-num s1">1</div>
+      <span class="screen-name">El FSD — ¿Qué pasa si el banco quiebra?</span>
+      <span class="screen-principle">Señalización + Segmentación</span>
+    </div>
+    <div class="device">
+      <div class="device-bar">
+        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+        <div class="url-bar">edu-financiera.pe/pantalla-1-fsd</div>
+      </div>
+      <div class="device-body">
+        <div class="app-header blue">
+          <span class="h-title">Fondo de Seguro de Depósitos (FSD)</span>
+          <span class="h-step">Pantalla 1 de 3</span>
+        </div>
+
+        <div class="pregunta-box">
+          <div class="pq">Si tu banco quebrara hoy, ¿qué pasaría con tus ahorros?</div>
+          <div class="btn-row">
+            <div class="opt-btn">Los perdería todo</div>
+            <div class="opt-btn">Estarían protegidos</div>
+            <div class="opt-btn">No sé / depende</div>
+          </div>
+        </div>
+
+        <div class="info-block blue">
+          <div class="ib-label">Concepto clave — FSD</div>
+          <div class="ib-text">El FSD protege tus ahorros hasta <strong>S/. 112,853</strong> si la institución financiera quiebra. Solo aplica a ahorros formales.</div>
+        </div>
+
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:6px;font-weight:500">Toca cada tipo de depósito cubierto para conocerlo:</div>
+        <div class="cards-row">
+          <div class="mini-card"><div class="mc-label">Cuenta de ahorro</div><div class="mc-val">Cubierta</div></div>
+          <div class="mini-card best"><div class="mc-label">CTS</div><div class="mc-val">Cubierta</div><span class="mc-badge">+ usual</span></div>
+          <div class="mini-card"><div class="mc-label">Cuenta corriente</div><div class="mc-val">Cubierta</div></div>
+        </div>
+        <div class="cards-row">
+          <div class="mini-card"><div class="mc-label">Depósito a plazo</div><div class="mc-val">Cubierto</div></div>
+          <div class="mini-card"><div class="mc-label">Retenciones judiciales</div><div class="mc-val">Cubierto</div></div>
+          <div class="mini-card"><div class="mc-label">Ahorro informal</div><div class="mc-val" style="color:#E24B4A">NO cubierto</div></div>
+        </div>
+
+        <div class="nav-footer">
+          <div class="nav-dots">
+            <div class="nav-dot active"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+          </div>
+          <div class="nav-btn next">Continuar a Tasas →</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation">
+      <span class="ann-pill blue">Pregunta detonante = conflicto cognitivo (Piaget)</span>
+      <span class="ann-pill blue">Tarjetas activables = segmentación controlada por el alumno</span>
+      <span class="ann-pill blue">Sin música ni íconos decorativos = coherencia (Mayer)</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PANTALLA 2 -->
+  <div class="screen-block">
+    <div class="screen-label">
+      <div class="screen-num s2">2</div>
+      <span class="screen-name">TREA y TCEA — Simulador de decisión financiera</span>
+      <span class="screen-principle">Contigüidad + Modalidad + Feedback</span>
+    </div>
+    <div class="device">
+      <div class="device-bar">
+        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+        <div class="url-bar">edu-financiera.pe/pantalla-2-tasas</div>
+      </div>
+      <div class="device-body">
+        <div class="app-header amber">
+          <span class="h-title">TREA y TCEA — Compara tasas financieras</span>
+          <span class="h-step">Pantalla 2 de 3</span>
+        </div>
+
+        <div class="info-block amber">
+          <div class="ib-label">Caso de Carlos</div>
+          <div class="ib-text">Carlos quiere ahorrar S/. 2,000. Consulta el Portal Retasas y encuentra 4 opciones. ¿Cuál le conviene?</div>
+        </div>
+
+        <div class="slider-row">
+          <label>Monto a ahorrar:</label>
+          <input type="range" min="500" max="5000" value="2000" step="100" id="sl-monto" oninput="updateMonto(this.value)">
+          <span id="monto-lbl">S/. 2,000</span>
+        </div>
+
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:5px;font-weight:500">Ganancia anual por institución (TREA):</div>
+        <div class="cards-row" style="grid-template-columns:repeat(4,1fr)">
+          <div class="mini-card"><div class="mc-label">Banco G</div><div class="mc-val" id="bg">S/. 35</div><div class="mc-label">1.75%</div></div>
+          <div class="mini-card"><div class="mc-label">Caja L</div><div class="mc-val" id="cl">S/. 40</div><div class="mc-label">2.00%</div></div>
+          <div class="mini-card best"><div class="mc-label">Financiera X</div><div class="mc-val" id="fx" style="color:#27500A">S/. 50</div><div class="mc-label">2.50%</div><span class="mc-badge">Mayor TREA</span></div>
+          <div class="mini-card"><div class="mc-label">Banco C</div><div class="mc-val" id="bc">S/. 20</div><div class="mc-label">1.00%</div></div>
+        </div>
+
+        <div style="font-size:10px;color:var(--color-text-secondary);margin:8px 0 5px;font-weight:500">Mini-reto: Carlos quiere pedir un crédito. ¿Qué tasa debes comparar?</div>
+        <div class="btn-row" style="margin-bottom:6px">
+          <div class="opt-btn" onclick="showFB('ok')">La menor TCEA</div>
+          <div class="opt-btn" onclick="showFB('err1')">La mayor TREA</div>
+          <div class="opt-btn" onclick="showFB('err2')">La tasa mensual</div>
+        </div>
+        <div id="fb-ok" class="feedback-box ok" style="display:none">Correcto. Para créditos siempre compara la TCEA — incluye intereses + comisiones + gastos. La menor TCEA = menos costo total.</div>
+        <div id="fb-err1" class="feedback-box err" style="display:none">La TREA es para depósitos (lo que ganas). Para créditos necesitas la TCEA (lo que pagas). Son conceptos distintos.</div>
+        <div id="fb-err2" class="feedback-box err" style="display:none">La tasa mensual no incluye comisiones ni gastos. La TCEA sí los incluye y te da el costo real del crédito.</div>
+
+        <div class="nav-footer">
+          <div class="nav-dots">
+            <div class="nav-dot"></div>
+            <div class="nav-dot active"></div>
+            <div class="nav-dot"></div>
+          </div>
+          <div class="nav-btn next amber">Continuar a Central de Riesgo →</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation">
+      <span class="ann-pill amber">Simulador en tiempo real = contigüidad temporal (Mayer)</span>
+      <span class="ann-pill amber">Feedback explicativo, no solo "error" = andamiaje (Vygotsky)</span>
+      <span class="ann-pill amber">Sin historia larga = elimina redundancia</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PANTALLA 3 -->
+  <div class="screen-block">
+    <div class="screen-label">
+      <div class="screen-num s3">3</div>
+      <span class="screen-name">Central de riesgo — ¿Cuánto puede pagar Marlene?</span>
+      <span class="screen-principle">Aprendizaje significativo + Evaluación por capacidades</span>
+    </div>
+    <div class="device">
+      <div class="device-bar">
+        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
+        <div class="url-bar">edu-financiera.pe/pantalla-3-riesgo</div>
+      </div>
+      <div class="device-body">
+        <div class="app-header green">
+          <span class="h-title">Central de riesgo — Caso Marlene</span>
+          <span class="h-step">Pantalla 3 de 3</span>
+        </div>
+
+        <div class="info-block green">
+          <div class="ib-label">Escenario real (mercado local)</div>
+          <div class="ib-text">Marlene trabaja en el mercado y gana <strong>S/. 1,200/mes</strong>. Paga S/. 200 en servicios. Quiere pedir un crédito. Ayúdala a calcular si puede pagarlo.</div>
+        </div>
+
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:5px;font-weight:500">Ingresa la cuota mensual del crédito que Marlene quiere pedir:</div>
+        <div class="slider-row">
+          <label>Cuota mensual:</label>
+          <input type="range" min="100" max="1100" value="400" step="50" id="sl-cuota" oninput="updateCuota(this.value)">
+          <span id="cuota-lbl">S/. 400</span>
+        </div>
+
+        <div class="budget-bar-wrap">
+          <div class="bl"><span>Capacidad de pago disponible</span><span id="cap-lbl">S/. 600 disponibles</span></div>
+          <div class="budget-bar"><div class="budget-fill" id="bar-fill" style="width:67%"></div></div>
+        </div>
+
+        <div id="result-ok" class="feedback-box ok" style="margin-bottom:8px">Marlene puede pagar esta cuota. Le quedan S/. 200 de margen. Crédito responsable.</div>
+        <div id="result-err" class="feedback-box err" style="display:none;margin-bottom:8px">Marlene gastaría más de lo que tiene. Consecuencias: reportada a la central de riesgo → niegan futuros créditos → reduce gastos de alimentación y salud.</div>
+
+        <div class="two-col">
+          <div>
+            <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px">Entidades defensoras:</div>
+            <div class="row-item">
+              <div class="icon-circle green" style="font-size:13px;min-width:32px">SBS</div>
+              <div><div class="ri-label">Superintendencia</div><p>Regula y supervisa el sistema financiero</p></div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle green" style="font-size:11px;min-width:32px">IND</div>
+              <div><div class="ri-label">Indecopi</div><p>Protege los derechos del consumidor</p></div>
+            </div>
+          </div>
+          <div class="info-block red" style="margin-bottom:0">
+            <div class="ib-label">Sobreendeudamiento</div>
+            <div class="ib-text">Ocurre cuando la deuda asumida supera la capacidad de pago real. Causas: consumo irresponsable y mala planificación.</div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <div class="nav-dots">
+            <div class="nav-dot"></div>
+            <div class="nav-dot"></div>
+            <div class="nav-dot active"></div>
+          </div>
+          <div class="nav-btn next green">Ver mi evaluación final</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation">
+      <span class="ann-pill green">Caso local (mercado peruano) = aprendizaje significativo (Ausubel)</span>
+      <span class="ann-pill green">Calculadora interactiva = alumno manipula variables (Piaget)</span>
+      <span class="ann-pill red">Si gasta de más: consecuencias visibles = feedback formativo real</span>
+      <span class="ann-pill green">Registra el proceso, no solo la respuesta = Competencia 28 CNEB</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function updateMonto(v){
+  var m=parseInt(v);
+  document.getElementById('monto-lbl').textContent='S/. '+m.toLocaleString();
+  document.getElementById('bg').textContent='S/. '+Math.round(m*0.0175);
+  document.getElementById('cl').textContent='S/. '+Math.round(m*0.020);
+  document.getElementById('fx').textContent='S/. '+Math.round(m*0.025);
+  document.getElementById('bc').textContent='S/. '+Math.round(m*0.010);
+}
+function showFB(t){
+  ['fb-ok','fb-err1','fb-err2'].forEach(function(id){document.getElementById(id).style.display='none'});
+  if(t==='ok') document.getElementById('fb-ok').style.display='block';
+  if(t==='err1') document.getElementById('fb-err1').style.display='block';
+  if(t==='err2') document.getElementById('fb-err2').style.display='block';
+}
+function updateCuota(v){
+  var c=parseInt(v);
+  var disponible=1200-200;
+  document.getElementById('cuota-lbl').textContent='S/. '+c;
+  var pct=Math.min(Math.round((c/disponible)*100),100);
+  var bar=document.getElementById('bar-fill');
+  bar.style.width=pct+'%';
+  var margen=disponible-c;
+  if(c<=disponible){
+    bar.classList.remove('danger');
+    document.getElementById('result-ok').style.display='block';
+    document.getElementById('result-ok').textContent='Marlene puede pagar esta cuota. Le quedan S/. '+margen+' de margen. Crédito responsable.';
+    document.getElementById('result-err').style.display='none';
+  } else {
+    bar.classList.add('danger');
+    document.getElementById('result-ok').style.display='none';
+    document.getElementById('result-err').style.display='block';
+  }
+}
+</script>
