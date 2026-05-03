@@ -1,341 +1,492 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OVA: ¿Por qué mi PC no da imagen? — Simulador de Diagnóstico</title>
+<meta name="description" content="Objeto Virtual de Aprendizaje interactivo para 4to y 5to de Secundaria. Aprende a diagnosticar una PC sin señal de video."/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans,sans-serif)}
-.sb-wrap{padding:1rem}
-.sb-title-row{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
-.sb-title-row h2{font-size:16px;font-weight:500;color:var(--color-text-primary)}
-.sb-tag{font-size:11px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 8px;border-radius:4px;font-weight:500}
-.screen-block{margin-bottom:2rem}
-.screen-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.screen-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
-.screen-num.s1{background:var(--color-background-info);color:var(--color-text-info)}
-.screen-num.s2{background:var(--color-background-warning);color:var(--color-text-warning)}
-.screen-num.s3{background:var(--color-background-success);color:var(--color-text-success)}
-.screen-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
-.screen-principle{font-size:11px;color:var(--color-text-secondary);margin-left:auto;background:var(--color-background-secondary);padding:2px 8px;border-radius:4px}
-.device{border:1.5px solid var(--color-border-primary);border-radius:10px;overflow:hidden;background:var(--color-background-primary)}
-.device-bar{background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);padding:8px 12px;display:flex;align-items:center;gap:6px}
-.dot-r{width:8px;height:8px;border-radius:50%;background:#E24B4A;flex-shrink:0}
-.dot-y{width:8px;height:8px;border-radius:50%;background:#EF9F27;flex-shrink:0}
-.dot-g{width:8px;height:8px;border-radius:50%;background:#639922;flex-shrink:0}
-.url-bar{flex:1;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:3px 8px;font-size:10px;color:var(--color-text-tertiary)}
-.device-body{padding:14px}
-.app-header{padding:8px 12px;border-radius:6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
-.app-header.blue{background:#E6F1FB}
-.app-header.amber{background:#FAEEDA}
-.app-header.green{background:#EAF3DE}
-.app-header .h-title{font-size:13px;font-weight:500}
-.app-header.blue .h-title{color:#0C447C}
-.app-header.amber .h-title{color:#633806}
-.app-header.green .h-title{color:#27500A}
-.app-header .h-step{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:500}
-.app-header.blue .h-step{background:#B5D4F4;color:#0C447C}
-.app-header.amber .h-step{background:#FAC775;color:#633806}
-.app-header.green .h-step{background:#C0DD97;color:#27500A}
-.pregunta-box{border:0.5px solid var(--color-border-secondary);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--color-background-secondary)}
-.pregunta-box .pq{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
-.btn-row{display:flex;gap:6px;flex-wrap:wrap}
-.opt-btn{flex:1;min-width:80px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:6px;font-size:10px;color:var(--color-text-primary);background:var(--color-background-primary);text-align:center;cursor:pointer}
-.opt-btn:hover{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
-.info-block{border-radius:8px;padding:10px 12px;margin-bottom:8px}
-.info-block.blue{background:#E6F1FB;border-left:3px solid #378ADD}
-.info-block.amber{background:#FAEEDA;border-left:3px solid #EF9F27}
-.info-block.green{background:#EAF3DE;border-left:3px solid #639922}
-.info-block.red{background:#FCEBEB;border-left:3px solid #E24B4A}
-.ib-label{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
-.info-block.blue .ib-label{color:#185FA5}
-.info-block.amber .ib-label{color:#854F0B}
-.info-block.green .ib-label{color:#3B6D11}
-.info-block.red .ib-label{color:#A32D2D}
-.ib-text{font-size:11px;color:var(--color-text-primary);line-height:1.4}
-.cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.mini-card{border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:7px 8px;text-align:center}
-.mini-card .mc-label{font-size:9px;color:var(--color-text-secondary);margin-bottom:2px}
-.mini-card .mc-val{font-size:12px;font-weight:500;color:var(--color-text-primary)}
-.mini-card.best{border-color:#639922;background:#EAF3DE}
-.mini-card.best .mc-val{color:#27500A}
-.mini-card .mc-badge{font-size:8px;background:#EAF3DE;color:#27500A;padding:1px 4px;border-radius:3px;margin-top:2px;display:inline-block}
-.slider-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.slider-row label{font-size:10px;color:var(--color-text-secondary);white-space:nowrap}
-.slider-row input{flex:1;accent-color:#378ADD}
-.slider-row span{font-size:11px;font-weight:500;color:var(--color-text-primary);min-width:50px;text-align:right}
-.budget-bar-wrap{margin-bottom:8px}
-.budget-bar-wrap .bl{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;display:flex;justify-content:space-between}
-.budget-bar{height:10px;border-radius:5px;background:var(--color-background-secondary);overflow:hidden}
-.budget-fill{height:100%;border-radius:5px;background:#639922;width:35%;transition:width 0.3s}
-.budget-fill.danger{background:#E24B4A}
-.nav-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary)}
-.nav-dots{display:flex;gap:4px}
-.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary)}
-.nav-dot.active{background:#378ADD;width:14px;border-radius:3px}
-.nav-btn{padding:4px 12px;border-radius:5px;font-size:10px;font-weight:500;cursor:pointer;border:0.5px solid}
-.nav-btn.next{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
-.nav-btn.next.amber{background:#FAEEDA;color:#633806;border-color:#FAC775}
-.nav-btn.next.green{background:#EAF3DE;color:#27500A;border-color:#C0DD97}
-.annotation{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-.ann-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:0.5px solid}
-.ann-pill.blue{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
-.ann-pill.amber{background:#FAEEDA;color:#854F0B;border-color:#FAC775}
-.ann-pill.green{background:#EAF3DE;color:#3B6D11;border-color:#C0DD97}
-.ann-pill.red{background:#FCEBEB;color:#A32D2D;border-color:#F09595}
-.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
-.feedback-box{border-radius:6px;padding:8px 10px;font-size:10px;line-height:1.5}
-.feedback-box.ok{background:#EAF3DE;color:#27500A;border-left:3px solid #639922;border-radius:0 6px 6px 0}
-.feedback-box.err{background:#FCEBEB;color:#791F1F;border-left:3px solid #E24B4A;border-radius:0 6px 6px 0}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.icon-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.icon-circle.blue{background:#E6F1FB}
-.icon-circle.amber{background:#FAEEDA}
-.icon-circle.green{background:#EAF3DE}
-.row-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px}
-.row-item p{font-size:11px;color:var(--color-text-primary);line-height:1.4}
-.row-item .ri-label{font-size:9px;color:var(--color-text-secondary);margin-bottom:1px}
+body{background:#0d1117;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;font-family:Arial,sans-serif;padding:16px}
+header{width:100%;max-width:600px;display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:1px solid #21262d;margin-bottom:16px}
+.logo{font-size:13px;color:#58a6ff;font-weight:700;letter-spacing:.5px}
+.info{font-size:11px;color:#8b949e}
+#ova{width:100%;max-width:600px;background:#1a2332;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.screen{display:none;flex-direction:column;min-height:540px}
+.screen.active{display:flex}
+.topbar{background:#0d1b2a;padding:10px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2a3f55}
+.paso{font-size:12px;color:#90a4ae;white-space:nowrap}
+.progress-track{flex:1;height:6px;background:#2a3f55;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#1976d2,#42a5f5);border-radius:3px;transition:width .6s ease}
+.pts{font-size:12px;color:#ffa726;font-weight:700;white-space:nowrap}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;gap:14px;position:relative}
+/* TECLA */
+.tecla-wrap{display:flex;align-items:flex-end;gap:12px;width:100%;max-width:540px}
+.tecla{width:56px;height:56px;flex-shrink:0}
+.tecla svg{width:56px;height:56px}
+.bubble{background:#1565c0;border-radius:12px 12px 12px 2px;padding:10px 14px;font-size:13px;color:#e3f2fd;line-height:1.6;flex:1}
+.bubble.ok{background:#1b5e20}
+.bubble.err{background:#7f0000}
+/* BOTONES */
+.btn{padding:11px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .15s;color:#fff}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:#1565c0}
+.btn-primary:hover{background:#1976d2}
+.btn-start{background:#e65100;font-size:16px;padding:14px 36px;border-radius:10px}
+.btn-start:hover{background:#f4511e}
+.btn-ok{background:#2e7d32}
+.btn-ok:hover{background:#388e3c}
+/* OPCIONES */
+.opts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:480px}
+.opt-btn{padding:13px 16px;border-radius:8px;font-size:13px;cursor:pointer;border:1.5px solid #2a3f55;background:#0d1b2a;color:#cfd8dc;text-align:left;transition:all .15s;display:flex;align-items:center;gap:10px}
+.opt-btn:hover:not(:disabled){border-color:#42a5f5;background:#0a2744;color:#e3f2fd}
+.opt-btn.correct{border-color:#43a047;background:#1b3a1f;color:#a5d6a7}
+.opt-btn.wrong{border-color:#e53935;background:#3e0000;color:#ef9a9a}
+.opt-btn:disabled{cursor:default;opacity:.85}
+.opt-icon{font-size:18px;width:26px;text-align:center;flex-shrink:0}
+/* P01 */
+.title-big{font-size:22px;font-weight:700;color:#e3f2fd;text-align:center;line-height:1.3}
+.subtitle{font-size:14px;color:#90a4ae;text-align:center}
+/* P03 Cable */
+.cable-area{display:flex;flex-direction:column;align-items:center;gap:10px}
+.monitor-back{background:#0d1b2a;border:2px solid #2a3f55;border-radius:8px;padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.port{width:44px;height:22px;background:#263238;border:2px dashed #42a5f5;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#42a5f5;cursor:pointer;transition:all .2s;font-weight:700}
+.port:hover{background:#1a3a5c}
+.port.connected{background:#1b5e20;border:2px solid #43a047;color:#a5d6a7}
+.cable-plug{width:38px;height:16px;background:#ffa726;border-radius:3px;cursor:pointer;transition:all .2s;border:none;display:block}
+.cable-plug:hover{background:#ffb74d;transform:scale(1.05)}
+.opts-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;max-width:480px}
+/* P04 Motherboard */
+.mb-container{background:#0a1520;border:1.5px solid #2a3f55;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;width:100%;max-width:480px}
+.mb-title{font-size:11px;color:#607d8b;text-align:center;letter-spacing:1px;text-transform:uppercase}
+.mb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.comp{border-radius:6px;padding:10px 8px;text-align:center;border:1.5px solid transparent;transition:all .3s}
+.comp-label{font-size:12px;font-weight:700;margin-bottom:2px}
+.comp-sub{font-size:9px;opacity:.7}
+.comp.inactive{background:#1a2332;border-color:#263238;color:#455a64;cursor:default}
+.comp.ram-slot{background:#3e0000;border-color:#ef5350;color:#ef9a9a;cursor:pointer;animation:pulse-red 1s infinite}
+.comp.ram-slot:hover{background:#4a0000;transform:scale(1.04)}
+.comp.ram-ok{background:#1b3a1f;border-color:#43a047;color:#a5d6a7;animation:none;cursor:default}
+@keyframes pulse-red{0%,100%{border-color:#ef5350;box-shadow:0 0 0 0 transparent}50%{border-color:#ff1744;box-shadow:0 0 10px #ff174440}}
+/* P05 */
+.result-box{background:#0a1520;border:1.5px solid #2a3f55;border-radius:10px;padding:18px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+.steps-done{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.step-chip{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;background:#1b5e20;color:#a5d6a7;border:1px solid #43a047}
+.arrow{color:#42a5f5;font-size:16px}
+.score-big{font-size:32px;font-weight:700;color:#ffa726;text-align:center}
+.score-label{font-size:13px;color:#90a4ae;text-align:center}
+.btns-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.monitor-ok{font-size:64px;text-align:center;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.feedback-box{width:100%;max-width:480px;border-radius:8px;padding:10px 14px;font-size:13px;display:none;line-height:1.5}
+.feedback-box.show{display:block}
+.feedback-box.ok{background:#1b3a1f;border:1px solid #43a047;color:#a5d6a7}
+.feedback-box.err{background:#3e0000;border:1px solid #ef5350;color:#ef9a9a}
+footer{width:100%;max-width:600px;text-align:center;padding:14px 0 8px;font-size:11px;color:#484f58;margin-top:14px}
+footer a{color:#58a6ff;text-decoration:none}
 </style>
+</head>
+<body>
 
-<div class="sb-wrap">
-  <div class="sb-title-row">
-    <h2>Storyboard — Rediseño Multimedia · Fascículo 3 MINEDU</h2>
-    <span class="sb-tag">3 pantallas interactivas</span>
+<header>
+  <div class="logo">UCT — Diseño de Recursos Multimedia</div>
+  <div class="info">4to y 5to Secundaria</div>
+</header>
+
+<div id="ova" role="application" aria-label="OVA Simulador PC sin video">
+
+<!-- P01: BIENVENIDA -->
+<div class="screen active" id="s1">
+  <div class="topbar">
+    <span class="paso">Paso 1 de 5</span>
+    <div class="progress-track"><div class="progress-fill" style="width:20%"></div></div>
+    <span class="pts" id="pts1">★ 100 pts</span>
   </div>
-
-  <!-- PANTALLA 1 -->
-  <div class="screen-block">
-    <div class="screen-label">
-      <div class="screen-num s1">1</div>
-      <span class="screen-name">El FSD — ¿Qué pasa si el banco quiebra?</span>
-      <span class="screen-principle">Señalización + Segmentación</span>
-    </div>
-    <div class="device">
-      <div class="device-bar">
-        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
-        <div class="url-bar">edu-financiera.pe/pantalla-1-fsd</div>
+  <div class="main">
+    <svg width="130" height="95" viewBox="0 0 130 95" aria-hidden="true">
+      <rect x="10" y="5" width="110" height="68" rx="7" fill="#263238" stroke="#37474f" stroke-width="2"/>
+      <rect x="15" y="10" width="100" height="58" rx="4" fill="#0a0a0a"/>
+      <text x="65" y="44" text-anchor="middle" font-size="24" fill="#b71c1c" font-weight="bold">?</text>
+      <rect x="47" y="75" width="36" height="9" rx="3" fill="#37474f"/>
+      <rect x="34" y="84" width="62" height="6" rx="3" fill="#455a64"/>
+      <circle cx="105" cy="68" r="4" fill="#4caf50"/>
+      <circle cx="105" cy="68" r="7" fill="none" stroke="#4caf50" stroke-width="1" opacity=".5"/>
+    </svg>
+    <div class="title-big">¿Por qué mi PC<br>no da imagen?</div>
+    <div class="subtitle">Misión de diagnóstico interactivo · Prof. Martín Ramírez Heredia</div>
+    <div class="tecla-wrap">
+      <div class="tecla">
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="28" fill="#1565c0"/>
+          <circle cx="28" cy="20" r="10" fill="#fce4ec"/>
+          <rect x="14" y="32" width="28" height="16" rx="8" fill="#e91e63"/>
+          <circle cx="23" cy="19" r="2.5" fill="#5d4037"/>
+          <circle cx="33" cy="19" r="2.5" fill="#5d4037"/>
+          <path d="M23 25 Q28 29 33 25" stroke="#5d4037" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <rect x="40" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <path d="M16 18 Q14 12 18 10" stroke="#1a237e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M40 18 Q42 12 38 10" stroke="#1a237e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="22" y="38" width="12" height="6" rx="3" fill="#fff"/>
+          <text x="28" y="43.5" text-anchor="middle" font-size="5.5" fill="#1565c0" font-weight="bold">TECLA</text>
+        </svg>
       </div>
-      <div class="device-body">
-        <div class="app-header blue">
-          <span class="h-title">Fondo de Seguro de Depósitos (FSD)</span>
-          <span class="h-step">Pantalla 1 de 3</span>
-        </div>
-
-        <div class="pregunta-box">
-          <div class="pq">Si tu banco quebrara hoy, ¿qué pasaría con tus ahorros?</div>
-          <div class="btn-row">
-            <div class="opt-btn">Los perdería todo</div>
-            <div class="opt-btn">Estarían protegidos</div>
-            <div class="opt-btn">No sé / depende</div>
-          </div>
-        </div>
-
-        <div class="info-block blue">
-          <div class="ib-label">Concepto clave — FSD</div>
-          <div class="ib-text">El FSD protege tus ahorros hasta <strong>S/. 112,853</strong> si la institución financiera quiebra. Solo aplica a ahorros formales.</div>
-        </div>
-
-        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:6px;font-weight:500">Toca cada tipo de depósito cubierto para conocerlo:</div>
-        <div class="cards-row">
-          <div class="mini-card"><div class="mc-label">Cuenta de ahorro</div><div class="mc-val">Cubierta</div></div>
-          <div class="mini-card best"><div class="mc-label">CTS</div><div class="mc-val">Cubierta</div><span class="mc-badge">+ usual</span></div>
-          <div class="mini-card"><div class="mc-label">Cuenta corriente</div><div class="mc-val">Cubierta</div></div>
-        </div>
-        <div class="cards-row">
-          <div class="mini-card"><div class="mc-label">Depósito a plazo</div><div class="mc-val">Cubierto</div></div>
-          <div class="mini-card"><div class="mc-label">Retenciones judiciales</div><div class="mc-val">Cubierto</div></div>
-          <div class="mini-card"><div class="mc-label">Ahorro informal</div><div class="mc-val" style="color:#E24B4A">NO cubierto</div></div>
-        </div>
-
-        <div class="nav-footer">
-          <div class="nav-dots">
-            <div class="nav-dot active"></div>
-            <div class="nav-dot"></div>
-            <div class="nav-dot"></div>
-          </div>
-          <div class="nav-btn next">Continuar a Tasas →</div>
-        </div>
-      </div>
+      <div class="bubble">¡Hola! Soy <strong>Tecla</strong>. La PC del laboratorio enciende (luz verde) pero el monitor no muestra nada. ¿Me ayudas a descubrir qué pasó? ¡Tú puedes!</div>
     </div>
-    <div class="annotation">
-      <span class="ann-pill blue">Pregunta detonante = conflicto cognitivo (Piaget)</span>
-      <span class="ann-pill blue">Tarjetas activables = segmentación controlada por el alumno</span>
-      <span class="ann-pill blue">Sin música ni íconos decorativos = coherencia (Mayer)</span>
-    </div>
+    <button class="btn btn-start" onclick="goTo(2)">▶ Comenzar diagnóstico</button>
   </div>
-
-  <hr class="divider">
-
-  <!-- PANTALLA 2 -->
-  <div class="screen-block">
-    <div class="screen-label">
-      <div class="screen-num s2">2</div>
-      <span class="screen-name">TREA y TCEA — Simulador de decisión financiera</span>
-      <span class="screen-principle">Contigüidad + Modalidad + Feedback</span>
-    </div>
-    <div class="device">
-      <div class="device-bar">
-        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
-        <div class="url-bar">edu-financiera.pe/pantalla-2-tasas</div>
-      </div>
-      <div class="device-body">
-        <div class="app-header amber">
-          <span class="h-title">TREA y TCEA — Compara tasas financieras</span>
-          <span class="h-step">Pantalla 2 de 3</span>
-        </div>
-
-        <div class="info-block amber">
-          <div class="ib-label">Caso de Carlos</div>
-          <div class="ib-text">Carlos quiere ahorrar S/. 2,000. Consulta el Portal Retasas y encuentra 4 opciones. ¿Cuál le conviene?</div>
-        </div>
-
-        <div class="slider-row">
-          <label>Monto a ahorrar:</label>
-          <input type="range" min="500" max="5000" value="2000" step="100" id="sl-monto" oninput="updateMonto(this.value)">
-          <span id="monto-lbl">S/. 2,000</span>
-        </div>
-
-        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:5px;font-weight:500">Ganancia anual por institución (TREA):</div>
-        <div class="cards-row" style="grid-template-columns:repeat(4,1fr)">
-          <div class="mini-card"><div class="mc-label">Banco G</div><div class="mc-val" id="bg">S/. 35</div><div class="mc-label">1.75%</div></div>
-          <div class="mini-card"><div class="mc-label">Caja L</div><div class="mc-val" id="cl">S/. 40</div><div class="mc-label">2.00%</div></div>
-          <div class="mini-card best"><div class="mc-label">Financiera X</div><div class="mc-val" id="fx" style="color:#27500A">S/. 50</div><div class="mc-label">2.50%</div><span class="mc-badge">Mayor TREA</span></div>
-          <div class="mini-card"><div class="mc-label">Banco C</div><div class="mc-val" id="bc">S/. 20</div><div class="mc-label">1.00%</div></div>
-        </div>
-
-        <div style="font-size:10px;color:var(--color-text-secondary);margin:8px 0 5px;font-weight:500">Mini-reto: Carlos quiere pedir un crédito. ¿Qué tasa debes comparar?</div>
-        <div class="btn-row" style="margin-bottom:6px">
-          <div class="opt-btn" onclick="showFB('ok')">La menor TCEA</div>
-          <div class="opt-btn" onclick="showFB('err1')">La mayor TREA</div>
-          <div class="opt-btn" onclick="showFB('err2')">La tasa mensual</div>
-        </div>
-        <div id="fb-ok" class="feedback-box ok" style="display:none">Correcto. Para créditos siempre compara la TCEA — incluye intereses + comisiones + gastos. La menor TCEA = menos costo total.</div>
-        <div id="fb-err1" class="feedback-box err" style="display:none">La TREA es para depósitos (lo que ganas). Para créditos necesitas la TCEA (lo que pagas). Son conceptos distintos.</div>
-        <div id="fb-err2" class="feedback-box err" style="display:none">La tasa mensual no incluye comisiones ni gastos. La TCEA sí los incluye y te da el costo real del crédito.</div>
-
-        <div class="nav-footer">
-          <div class="nav-dots">
-            <div class="nav-dot"></div>
-            <div class="nav-dot active"></div>
-            <div class="nav-dot"></div>
-          </div>
-          <div class="nav-btn next amber">Continuar a Central de Riesgo →</div>
-        </div>
-      </div>
-    </div>
-    <div class="annotation">
-      <span class="ann-pill amber">Simulador en tiempo real = contigüidad temporal (Mayer)</span>
-      <span class="ann-pill amber">Feedback explicativo, no solo "error" = andamiaje (Vygotsky)</span>
-      <span class="ann-pill amber">Sin historia larga = elimina redundancia</span>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- PANTALLA 3 -->
-  <div class="screen-block">
-    <div class="screen-label">
-      <div class="screen-num s3">3</div>
-      <span class="screen-name">Central de riesgo — ¿Cuánto puede pagar Marlene?</span>
-      <span class="screen-principle">Aprendizaje significativo + Evaluación por capacidades</span>
-    </div>
-    <div class="device">
-      <div class="device-bar">
-        <div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div>
-        <div class="url-bar">edu-financiera.pe/pantalla-3-riesgo</div>
-      </div>
-      <div class="device-body">
-        <div class="app-header green">
-          <span class="h-title">Central de riesgo — Caso Marlene</span>
-          <span class="h-step">Pantalla 3 de 3</span>
-        </div>
-
-        <div class="info-block green">
-          <div class="ib-label">Escenario real (mercado local)</div>
-          <div class="ib-text">Marlene trabaja en el mercado y gana <strong>S/. 1,200/mes</strong>. Paga S/. 200 en servicios. Quiere pedir un crédito. Ayúdala a calcular si puede pagarlo.</div>
-        </div>
-
-        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:5px;font-weight:500">Ingresa la cuota mensual del crédito que Marlene quiere pedir:</div>
-        <div class="slider-row">
-          <label>Cuota mensual:</label>
-          <input type="range" min="100" max="1100" value="400" step="50" id="sl-cuota" oninput="updateCuota(this.value)">
-          <span id="cuota-lbl">S/. 400</span>
-        </div>
-
-        <div class="budget-bar-wrap">
-          <div class="bl"><span>Capacidad de pago disponible</span><span id="cap-lbl">S/. 600 disponibles</span></div>
-          <div class="budget-bar"><div class="budget-fill" id="bar-fill" style="width:67%"></div></div>
-        </div>
-
-        <div id="result-ok" class="feedback-box ok" style="margin-bottom:8px">Marlene puede pagar esta cuota. Le quedan S/. 200 de margen. Crédito responsable.</div>
-        <div id="result-err" class="feedback-box err" style="display:none;margin-bottom:8px">Marlene gastaría más de lo que tiene. Consecuencias: reportada a la central de riesgo → niegan futuros créditos → reduce gastos de alimentación y salud.</div>
-
-        <div class="two-col">
-          <div>
-            <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px">Entidades defensoras:</div>
-            <div class="row-item">
-              <div class="icon-circle green" style="font-size:13px;min-width:32px">SBS</div>
-              <div><div class="ri-label">Superintendencia</div><p>Regula y supervisa el sistema financiero</p></div>
-            </div>
-            <div class="row-item">
-              <div class="icon-circle green" style="font-size:11px;min-width:32px">IND</div>
-              <div><div class="ri-label">Indecopi</div><p>Protege los derechos del consumidor</p></div>
-            </div>
-          </div>
-          <div class="info-block red" style="margin-bottom:0">
-            <div class="ib-label">Sobreendeudamiento</div>
-            <div class="ib-text">Ocurre cuando la deuda asumida supera la capacidad de pago real. Causas: consumo irresponsable y mala planificación.</div>
-          </div>
-        </div>
-
-        <div class="nav-footer">
-          <div class="nav-dots">
-            <div class="nav-dot"></div>
-            <div class="nav-dot"></div>
-            <div class="nav-dot active"></div>
-          </div>
-          <div class="nav-btn next green">Ver mi evaluación final</div>
-        </div>
-      </div>
-    </div>
-    <div class="annotation">
-      <span class="ann-pill green">Caso local (mercado peruano) = aprendizaje significativo (Ausubel)</span>
-      <span class="ann-pill green">Calculadora interactiva = alumno manipula variables (Piaget)</span>
-      <span class="ann-pill red">Si gasta de más: consecuencias visibles = feedback formativo real</span>
-      <span class="ann-pill green">Registra el proceso, no solo la respuesta = Competencia 28 CNEB</span>
-    </div>
-  </div>
-
 </div>
 
+<!-- P02: SITUACIÓN -->
+<div class="screen" id="s2">
+  <div class="topbar">
+    <span class="paso">Paso 2 de 5</span>
+    <div class="progress-track"><div class="progress-fill" style="width:40%"></div></div>
+    <span class="pts" id="pts2">★ 100 pts</span>
+  </div>
+  <div class="main">
+    <div class="tecla-wrap">
+      <div class="tecla">
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="28" fill="#1565c0"/>
+          <circle cx="28" cy="20" r="10" fill="#fce4ec"/>
+          <rect x="14" y="32" width="28" height="16" rx="8" fill="#e91e63"/>
+          <circle cx="23" cy="19" r="2.5" fill="#5d4037"/>
+          <circle cx="33" cy="19" r="2.5" fill="#5d4037"/>
+          <path d="M23 24 Q28 28 33 24" stroke="#5d4037" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <rect x="40" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <path d="M34 28 L42 20" stroke="#ffa726" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="42" cy="20" r="4" fill="#ffa726"/>
+          <text x="42" y="22.5" text-anchor="middle" font-size="5" fill="#fff" font-weight="bold">!</text>
+        </svg>
+      </div>
+      <div class="bubble">El CPU enciende (luz verde activa), pero el monitor está completamente en negro. ¿Cuál sería <strong>tu primera revisión</strong>?</div>
+    </div>
+    <div class="opts" id="opts2">
+      <button class="opt-btn" onclick="check2('a')">
+        <span class="opt-icon">🔌</span>Revisar el cable de video del monitor
+      </button>
+      <button class="opt-btn" onclick="check2('b')">
+        <span class="opt-icon">💿</span>Formatear el disco duro
+      </button>
+      <button class="opt-btn" onclick="check2('c')">
+        <span class="opt-icon">📞</span>Llamar al técnico directamente
+      </button>
+    </div>
+    <div class="feedback-box" id="fb2"></div>
+  </div>
+</div>
+
+<!-- P03: CABLE -->
+<div class="screen" id="s3">
+  <div class="topbar">
+    <span class="paso">Paso 3 de 5</span>
+    <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+    <span class="pts" id="pts3">★ 100 pts</span>
+  </div>
+  <div class="main">
+    <div class="tecla-wrap">
+      <div class="tecla">
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="28" fill="#1565c0"/>
+          <circle cx="28" cy="20" r="10" fill="#fce4ec"/>
+          <rect x="14" y="32" width="28" height="16" rx="8" fill="#e91e63"/>
+          <circle cx="23" cy="19" r="2.5" fill="#5d4037"/>
+          <circle cx="33" cy="19" r="2.5" fill="#5d4037"/>
+          <path d="M24 25 Q28 28 32 25" stroke="#5d4037" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <rect x="40" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <path d="M32 26 L42 18" stroke="#42a5f5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="bubble" id="bubble3">El cable estaba <strong>flojo</strong>. ¡Haz clic en el puerto HDMI para conectarlo bien!</div>
+    </div>
+    <div class="cable-area">
+      <div class="monitor-back">
+        <div style="font-size:11px;color:#607d8b;margin-bottom:8px">Parte trasera del monitor</div>
+        <div style="display:flex;gap:20px;align-items:center">
+          <div style="text-align:center">
+            <div class="port" id="port3" onclick="connectCable()" role="button" aria-label="Puerto HDMI - clic para conectar">HDMI</div>
+            <div style="font-size:10px;color:#90a4ae;margin-top:4px" id="port-label3">clic para conectar</div>
+          </div>
+          <div style="text-align:center">
+            <button class="cable-plug" id="plug3" onclick="connectCable()" aria-label="Cable de video"></button>
+            <div style="font-size:10px;color:#90a4ae;margin-top:4px">cable video</div>
+          </div>
+        </div>
+        <div style="font-size:10px;color:#546e7a;margin-top:10px;text-align:center">▲ Señal del puerto HDMI hacia el monitor</div>
+      </div>
+    </div>
+    <div class="feedback-box" id="fb3a"></div>
+    <div class="opts-row" id="opts3" style="display:none">
+      <button class="opt-btn" style="flex:1;min-width:200px" onclick="check3('a')">
+        <span class="opt-icon">🖥️</span>Revisar la tarjeta gráfica / RAM
+      </button>
+      <button class="opt-btn" style="flex:1;min-width:200px" onclick="check3('b')">
+        <span class="opt-icon">⌨️</span>Revisar el teclado y el ratón
+      </button>
+    </div>
+    <div class="feedback-box" id="fb3b"></div>
+  </div>
+</div>
+
+<!-- P04: RAM SUELTA -->
+<div class="screen" id="s4">
+  <div class="topbar">
+    <span class="paso">Paso 4 de 5</span>
+    <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+    <span class="pts" id="pts4">★ 100 pts</span>
+  </div>
+  <div class="main">
+    <div class="tecla-wrap">
+      <div class="tecla">
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="28" fill="#c62828"/>
+          <circle cx="28" cy="20" r="10" fill="#fce4ec"/>
+          <rect x="14" y="32" width="28" height="16" rx="8" fill="#e91e63"/>
+          <circle cx="22" cy="18" r="2.5" fill="#5d4037"/>
+          <circle cx="34" cy="18" r="2.5" fill="#5d4037"/>
+          <path d="M22 23 Q28 20 34 23" stroke="#5d4037" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <rect x="40" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <path d="M34 26 L44 18" stroke="#ff5722" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="44" cy="18" r="4" fill="#ff5722"/>
+          <text x="44" y="20.5" text-anchor="middle" font-size="6" fill="#fff">!</text>
+        </svg>
+      </div>
+      <div class="bubble err" id="bubble4">¡Lo encontré! La <strong>RAM está suelta</strong> — es como un enchufe desconectado de la pared. Sin contacto, la PC no puede arrancar. <strong>Haz clic en la RAM roja</strong> para recolocarla.</div>
+    </div>
+    <div class="mb-container">
+      <div class="mb-title">Motherboard — Interior de la CPU</div>
+      <div class="mb-grid">
+        <div class="comp inactive">
+          <div class="comp-label">GPU</div>
+          <div class="comp-sub">Tarjeta gráfica</div>
+        </div>
+        <div class="comp ram-slot" id="comp-ram" onclick="fixRAM()" role="button" aria-label="RAM suelta - haz clic para recolocar">
+          <div class="comp-label">⚠ RAM</div>
+          <div class="comp-sub">¡Suelta! — haz clic</div>
+        </div>
+        <div class="comp inactive">
+          <div class="comp-label">CPU</div>
+          <div class="comp-sub">Procesador</div>
+        </div>
+        <div class="comp inactive">
+          <div class="comp-label">PSU</div>
+          <div class="comp-sub">Fuente de poder</div>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-box" id="fb4"></div>
+  </div>
+</div>
+
+<!-- P05: CIERRE -->
+<div class="screen" id="s5">
+  <div class="topbar">
+    <span class="paso">¡Diagnóstico completado!</span>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    <span class="pts" id="pts5">★ 100 pts</span>
+  </div>
+  <div class="main">
+    <div class="monitor-ok" aria-label="Monitor encendido">🖥️</div>
+    <div class="title-big" style="font-size:20px">¡La PC tiene imagen!</div>
+    <div class="tecla-wrap">
+      <div class="tecla">
+        <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="28" fill="#2e7d32"/>
+          <circle cx="28" cy="20" r="10" fill="#fce4ec"/>
+          <rect x="14" y="32" width="28" height="16" rx="8" fill="#e91e63"/>
+          <circle cx="23" cy="19" r="2.5" fill="#5d4037"/>
+          <circle cx="33" cy="19" r="2.5" fill="#5d4037"/>
+          <path d="M22 25 Q28 30 34 25" stroke="#5d4037" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <rect x="40" y="30" width="6" height="10" rx="3" fill="#fce4ec"/>
+          <path d="M20 12 L24 16 L34 8" stroke="#ffd54f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="bubble ok">¡Lo lograste! Seguiste el proceso correcto: de lo <strong>simple a lo complejo</strong>. Cable → Componente interno → RAM. ¡Así trabaja un técnico de verdad!</div>
+    </div>
+    <div class="result-box">
+      <div style="font-size:12px;color:#607d8b;text-align:center">Pasos completados del diagnóstico</div>
+      <div class="steps-done">
+        <div class="step-chip">1. Cable ✔</div>
+        <div class="arrow">→</div>
+        <div class="step-chip">2. Tarjeta ✔</div>
+        <div class="arrow">→</div>
+        <div class="step-chip">3. RAM ✔</div>
+      </div>
+      <div class="score-big" id="final-pts">★ 100 pts</div>
+      <div class="score-label" id="final-msg">¡Técnico experto!</div>
+    </div>
+    <div class="btns-row">
+      <button class="btn btn-ok" onclick="resetGame()">↺ Repetir misión</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- fin #ova -->
+
+<footer>
+  OVA: ¿Por qué mi PC no da imagen? &nbsp;|&nbsp;
+  UCT — Diseño de Recursos Multimedia 2026 &nbsp;|&nbsp;
+  Prof. Martín Ramírez Heredia &nbsp;|&nbsp;
+  Competencia 28 CNEB
+</footer>
+
 <script>
-function updateMonto(v){
-  var m=parseInt(v);
-  document.getElementById('monto-lbl').textContent='S/. '+m.toLocaleString();
-  document.getElementById('bg').textContent='S/. '+Math.round(m*0.0175);
-  document.getElementById('cl').textContent='S/. '+Math.round(m*0.020);
-  document.getElementById('fx').textContent='S/. '+Math.round(m*0.025);
-  document.getElementById('bc').textContent='S/. '+Math.round(m*0.010);
+var pts = 100;
+var s3cabled = false;
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('s' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function showFB(t){
-  ['fb-ok','fb-err1','fb-err2'].forEach(function(id){document.getElementById(id).style.display='none'});
-  if(t==='ok') document.getElementById('fb-ok').style.display='block';
-  if(t==='err1') document.getElementById('fb-err1').style.display='block';
-  if(t==='err2') document.getElementById('fb-err2').style.display='block';
+
+function showFeedback(id, type, msg) {
+  var el = document.getElementById(id);
+  el.className = 'feedback-box show ' + type;
+  el.textContent = msg;
 }
-function updateCuota(v){
-  var c=parseInt(v);
-  var disponible=1200-200;
-  document.getElementById('cuota-lbl').textContent='S/. '+c;
-  var pct=Math.min(Math.round((c/disponible)*100),100);
-  var bar=document.getElementById('bar-fill');
-  bar.style.width=pct+'%';
-  var margen=disponible-c;
-  if(c<=disponible){
-    bar.classList.remove('danger');
-    document.getElementById('result-ok').style.display='block';
-    document.getElementById('result-ok').textContent='Marlene puede pagar esta cuota. Le quedan S/. '+margen+' de margen. Crédito responsable.';
-    document.getElementById('result-err').style.display='none';
+
+function disableOpts(id) {
+  document.querySelectorAll('#' + id + ' .opt-btn').forEach(function(b){ b.disabled = true; });
+}
+
+function check2(ans) {
+  disableOpts('opts2');
+  if (ans === 'a') {
+    document.querySelectorAll('#opts2 .opt-btn')[0].classList.add('correct');
+    showFeedback('fb2', 'ok', '¡Exacto! Siempre empezamos por la conexión física: lo más simple y lo más común. Avanzando...');
+    setTimeout(function(){ goTo(3); }, 1800);
   } else {
-    bar.classList.add('danger');
-    document.getElementById('result-ok').style.display='none';
-    document.getElementById('result-err').style.display='block';
+    var idx = ans === 'b' ? 1 : 2;
+    document.querySelectorAll('#opts2 .opt-btn')[idx].classList.add('wrong');
+    pts = Math.max(0, pts - 10);
+    document.getElementById('pts2').textContent = '★ ' + pts + ' pts';
+    var msgs = {
+      b: 'El disco duro no tiene relación con la imagen. Piensa: ¿qué conecta físicamente la PC con la pantalla?',
+      c: 'Primero debemos intentar nosotros mismos revisando lo básico. ¡Tú puedes resolverlo!'
+    };
+    showFeedback('fb2', 'err', msgs[ans] + ' — Inténtalo de nuevo.');
+    setTimeout(function(){
+      document.querySelectorAll('#opts2 .opt-btn').forEach(function(b){
+        b.disabled = false;
+        b.classList.remove('wrong');
+      });
+      document.getElementById('fb2').className = 'feedback-box';
+    }, 2200);
   }
 }
+
+function connectCable() {
+  if (s3cabled) return;
+  s3cabled = true;
+  var port = document.getElementById('port3');
+  port.classList.add('connected');
+  port.textContent = '✔';
+  document.getElementById('port-label3').textContent = '¡Conectado!';
+  document.getElementById('plug3').style.background = '#43a047';
+  document.getElementById('bubble3').innerHTML =
+    'Cable conectado correctamente... pero el monitor <strong>sigue en negro</strong>. ' +
+    'El problema está en otro componente. ¿Qué revisamos ahora?';
+  showFeedback('fb3a', 'ok',
+    '¡Buen trabajo! El cable estaba flojo. Lo conectamos. Pero el fallo persiste — el problema viene del interior de la CPU.');
+  setTimeout(function(){
+    document.getElementById('opts3').style.display = 'flex';
+  }, 1600);
+}
+
+function check3(ans) {
+  document.querySelectorAll('#opts3 .opt-btn').forEach(function(b){ b.disabled = true; });
+  if (ans === 'a') {
+    document.querySelectorAll('#opts3 .opt-btn')[0].classList.add('correct');
+    showFeedback('fb3b', 'ok',
+      '¡Correcto! La tarjeta gráfica genera la imagen y la RAM es esencial para iniciar el sistema. Vamos a abrir el CPU. Avanzando...');
+    setTimeout(function(){ goTo(4); }, 1900);
+  } else {
+    document.querySelectorAll('#opts3 .opt-btn')[1].classList.add('wrong');
+    pts = Math.max(0, pts - 10);
+    document.getElementById('pts3').textContent = '★ ' + pts + ' pts';
+    showFeedback('fb3b', 'err',
+      'El teclado no tiene relación con la señal de video. El problema está en los componentes que generan la imagen. Inténtalo de nuevo.');
+    setTimeout(function(){
+      document.querySelectorAll('#opts3 .opt-btn').forEach(function(b){
+        b.disabled = false;
+        b.classList.remove('wrong');
+      });
+      document.getElementById('fb3b').className = 'feedback-box';
+    }, 2200);
+  }
+}
+
+function fixRAM() {
+  var ram = document.getElementById('comp-ram');
+  ram.classList.remove('ram-slot');
+  ram.classList.add('ram-ok');
+  ram.innerHTML = '<div class="comp-label">✔ RAM</div><div class="comp-sub">Recolocada correctamente</div>';
+  ram.onclick = null;
+
+  document.getElementById('bubble4').className = 'bubble ok';
+  document.getElementById('bubble4').innerHTML =
+    '¡Perfecto! La RAM hace contacto. <strong>Ahora la PC puede enviar imagen al monitor.</strong> ' +
+    'La RAM es como un enchufe: si no está bien insertada, nada funciona.';
+
+  showFeedback('fb4', 'ok',
+    '¡Lo lograste! La RAM estaba suelta en su ranura — exactamente como un enchufe mal conectado. ' +
+    'Al recolocarla, el sistema puede iniciar y enviar la señal de video al monitor.');
+
+  document.getElementById('final-pts').textContent = '★ ' + pts + ' pts';
+  var msg;
+  if (pts >= 100)     msg = '¡Técnico experto! Diagnóstico perfecto sin errores.';
+  else if (pts >= 80) msg = '¡Muy buen trabajo! Solo cometiste un pequeño error.';
+  else if (pts >= 60) msg = '¡Buen intento! Repasa los pasos para mejorar.';
+  else                msg = '¡Sigue practicando! La próxima vez lo harás mejor.';
+  document.getElementById('final-msg').textContent = msg;
+
+  setTimeout(function(){ goTo(5); }, 2200);
+}
+
+function resetGame() {
+  pts = 100;
+  s3cabled = false;
+
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('pts' + i);
+    if (el) el.textContent = '★ 100 pts';
+  }
+  document.querySelectorAll('.opt-btn').forEach(function(b){
+    b.disabled = false;
+    b.classList.remove('correct', 'wrong');
+  });
+  document.querySelectorAll('.feedback-box').forEach(function(el){
+    el.className = 'feedback-box';
+  });
+
+  // Reset P03
+  var port = document.getElementById('port3');
+  port.classList.remove('connected');
+  port.textContent = 'HDMI';
+  document.getElementById('port-label3').textContent = 'clic para conectar';
+  document.getElementById('plug3').style.background = '#ffa726';
+  document.getElementById('bubble3').innerHTML =
+    'El cable estaba <strong>flojo</strong>. ¡Haz clic en el puerto HDMI para conectarlo bien!';
+  document.getElementById('opts3').style.display = 'none';
+
+  // Reset P04
+  var ram = document.getElementById('comp-ram');
+  ram.className = 'comp ram-slot';
+  ram.innerHTML = '<div class="comp-label">⚠ RAM</div><div class="comp-sub">¡Suelta! — haz clic</div>';
+  ram.onclick = fixRAM;
+  document.getElementById('bubble4').className = 'bubble err';
+  document.getElementById('bubble4').innerHTML =
+    '¡Lo encontré! La <strong>RAM está suelta</strong> — es como un enchufe desconectado de la pared. ' +
+    'Sin contacto, la PC no puede arrancar. <strong>Haz clic en la RAM roja</strong> para recolocarla.';
+
+  goTo(1);
+}
 </script>
+</body>
+</html>
